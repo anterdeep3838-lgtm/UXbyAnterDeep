@@ -242,7 +242,7 @@ h1,h2,h3{letter-spacing:-.02em}
 
 /* Top picks deck */
 .deck{display:flex;flex-direction:column;align-items:center}
-.deck-stack{position:relative;width:100%;height:min(132vw,500px);touch-action:pan-y}
+.deck-stack{position:relative;width:75%;height:min(99vw,375px);touch-action:pan-y}
 .deck-card{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:#d9d4ce;box-shadow:0 18px 40px rgba(28,25,23,.16);user-select:none;-webkit-user-select:none;will-change:transform}
 .deck-card.top{cursor:grab}
 .deck-card.top:active{cursor:grabbing}
@@ -256,7 +256,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .deck-stamp.save{left:16px;color:var(--b-accent);transform:rotate(-8deg)}
 .deck-stamp.skip{right:16px;color:var(--b-ink);transform:rotate(8deg)}
 .deck-info{position:absolute;left:10px;right:10px;bottom:10px;padding:14px 14px 12px;border-radius:20px;background:#fff;pointer-events:none}
-.deck-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.deck-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
 .deck-head>div{min-width:0}
 .deck .deck-head h3{margin:0!important;font-size:1.08rem!important;font-weight:700!important;line-height:1.25!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .deck-head p{display:flex;align-items:center;gap:4px;margin:3px 0 0;color:var(--b-ink-2);font-size:.82rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
