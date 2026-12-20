@@ -166,6 +166,7 @@ body{background-image:url("assets/grain.png");background-size:180px}
 .case-cover .in{filter:none}
 .case-cover .card{--px:0px;--pt:0px;--pb:0px;pointer-events:auto}
 .card:focus-visible{outline:none}.card:focus-visible .in{outline:2px solid var(--blue);outline-offset:4px}
+.card.away{opacity:0!important}.card.away .in{pointer-events:none}
 .lite .card::before{box-shadow:0 24px 30px -22px rgba(21,22,28,.4)}
 .lite .glow i{animation:none}
 .card .in .face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
@@ -614,14 +615,14 @@ const PROJECTS = [
   {id:'outpace', name:'Outpace',   cls:'c-outpace', art:'<b></b><b></b><b></b><b></b>'},
   {id:'worth',   name:'Worth',     cls:'c-worth',   art:'<s></s><s></s><s></s><s></s>'}
 ];
-const cardHTML = (p, tag='a') => `<${tag} class="card" ${tag==='a'?`href="#${p.id}" data-id="${p.id}" aria-label="Open ${p.name}${p.category ? ' ' + p.category : ''} case study"`:''} draggable="false"><span class="in ${p.cls}">${p.category ? `<span class="project-type">${p.category}</span>` : ''}<span class="art" aria-hidden="true">${p.art}</span><span class="face"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9"/></svg></span><span class="name">${p.name}</span></span></span></${tag}>`;
+const cardHTML = (p, tag='a') => `<${tag} class="card" ${tag==='a'?`href="${p.id}.html" data-id="${p.id}" aria-label="Open ${p.name}${p.category ? ' ' + p.category : ''} case study"`:''} draggable="false"><span class="in ${p.cls}">${p.category ? `<span class="project-type">${p.category}</span>` : ''}<span class="art" aria-hidden="true">${p.art}</span><span class="face"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9"/></svg></span><span class="name">${p.name}</span></span></span></${tag}>`;
 
 /* ================= RING ================= */
 const ring = $('#ring'), inner = $('#ringInner');
 const COPIES = 4, N = PROJECTS.length * COPIES, STEP = 360 / N;
 for (let i = 0; i < N; i++) inner.insertAdjacentHTML('beforeend', cardHTML(PROJECTS[i % PROJECTS.length]));
 const cards = [...inner.children];
-cards.forEach((c, i) => { if (i >= PROJECTS.length) c.tabIndex = -1; });
+cards.forEach((c, i) => { if (i >= PROJECTS.length){ c.tabIndex = -1; c.setAttribute('aria-hidden','true'); } }); // copies only fill the loop: keep them out of Tab and screen readers
 let R = 900, D = 360, rot = 0, vel = 0, auto = reduce ? 0 : 7, hover = false, dragging = false;
 
 function sizeRing(){
@@ -639,8 +640,12 @@ function layoutRing(){
     let th = ((rot + i * STEP) % 360 + 540) % 360 - 180;
     const a = Math.abs(th);
     const c = cards[i];
-    if (a > 84){ if (c.style.visibility !== 'hidden'){ c.style.visibility = 'hidden'; } continue; }
+    if (a > 84){
+      if (i < PROJECTS.length){ c.classList.add('away'); if (c.style.visibility !== 'visible') c.style.visibility = 'visible'; } // the Tab-able set stays focusable (hidden elements can't take focus); .away keeps it invisible
+      else if (c.style.visibility !== 'hidden'){ c.style.visibility = 'hidden'; }
+      continue; }
     if (c.style.visibility !== 'visible') c.style.visibility = 'visible';
+    if (i < PROJECTS.length) c.classList.remove('away');
     c.style.transform = `translateZ(${R - D}px) rotateY(${-th}deg) translateZ(${-R}px)`;
     const op = a > 66 ? Math.max(0, 1 - (a - 66) / 18).toFixed(2) : '1';
     if (c.style.opacity !== op) c.style.opacity = op;
@@ -692,7 +697,7 @@ inner.addEventListener('pointerover', e => { if (e.target.closest('.card') && e.
 inner.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedTarget.closest?.('.card')) hover = false; });
 cards.forEach((c,i) => c.addEventListener('focus', () => { // keyboard (Tab) only: bring focused card to front
   if (!c.matches(':focus-visible')) return;          // a mouse/touch press must never rotate the ring
-  rot = -i * STEP; vel = 0; hover = true; }));
+  rot = -i * STEP; vel = 0; hover = true; layoutRing(); }));
 cards.forEach(c => c.addEventListener('blur', () => hover = false));
 addEventListener('resize', sizeRing);
 sizeRing();
