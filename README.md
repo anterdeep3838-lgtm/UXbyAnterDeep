@@ -14,7 +14,7 @@ A UI/UX design portfolio. Plain HTML, CSS and JavaScript. There is no framework 
 | [`worth-case-study-source/`](worth-case-study-source/) | Editable source for the Worth case study, including the working Worth app |
 | [`outpace-case-study-source/`](outpace-case-study-source/) | Editable source for the Outpace case study |
 | [`archive/`](archive/) | Old renders, an older page version and Outpace export zips. Not used by the site |
-**Contact shown on the site:** anterdeep3838@gmail.com · https://www.linkedin.com/in/anter-deep-021740393/
+**Contact shown on the site:** anterdeep3838@gmail.com · https://www.linkedin.com/in/anterdeep-singh-021740393/
 
 ---
 
