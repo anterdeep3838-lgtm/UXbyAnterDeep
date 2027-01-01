@@ -2187,6 +2187,8 @@ svg.wire .lbl text{font:600 13px var(--body);fill:var(--ink-2)}
       <div class="ctas">
           <a class="mag app" href="prototypes/belong/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></i><span><b>Open Belong App</b><small>Try the tenant and landlord flows</small></span><em aria-hidden="true">↗</em></a>
           <div class="row">
+          <a class="mag w" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anterdeep3838@gmail.com" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></i>Email me</a>
+          <a class="mag w" href="https://www.linkedin.com/in/anterdeep-singh-021740393/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v6M8 7.5v.01M12 17v-6m0 2.5a2.5 2.5 0 0 1 5 0V17"/></svg></i>LinkedIn</a>
           </div>
         </div>
     </div>
@@ -2476,6 +2478,9 @@ svg.wire .lbl text{font:600 13px var(--body);fill:var(--ink-2)}
   // ---------- Phase 5: copy email + magnetic buttons ----------
   (() => {
     const c = document.getElementById('copyMail');
+    if (c) c.addEventListener('click', async () => { try { await navigator.clipboard.writeText('anterdeep3838@gmail.com'); } catch (e) {
+        const t = document.createElement('textarea'); t.value = 'anterdeep3838@gmail.com'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); }
+      c.classList.add('done'); setTimeout(() => c.classList.remove('done'), 1800); });
     if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       document.querySelectorAll('.mag').forEach(m => {
         m.addEventListener('pointermove', e => { const b = m.getBoundingClientRect(); const x = (e.clientX - b.left - b.width / 2) / b.width, y = (e.clientY - b.top - b.height / 2) / b.height;
