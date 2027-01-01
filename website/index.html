@@ -432,9 +432,6 @@ html.lite .hero-bg i,html.lite .glow i{animation:none!important}
     <li><a href="#about" data-sec="about">About Me</a></li>
     <li><a href="#contact" data-sec="contact">Contact</a></li>
   </ul>
-  <a class="mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anterdeep3838@gmail.com" target="_blank" rel="noopener" aria-label="Email me">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
-  </a>
 </nav>
 
 <main id="top">
@@ -557,16 +554,7 @@ html.lite .hero-bg i,html.lite .glow i{animation:none!important}
         <div class="cta-inner">
           <span class="badge"><span class="dot" aria-hidden="true"></span>Open to full-time product design roles</span>
           <h2>Let's build something meaningful.</h2>
-          <p>Hiring a product designer, building something new, or looking to discuss a design challenge? I’d love to hear from you. I typically respond within a few hours.</p>
-          <p class="git">Get in touch <span aria-hidden="true">↓</span></p>
-          <div class="cta-links">
-            <a class="soc" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anterdeep3838@gmail.com" target="_blank" rel="noopener"><span class="lg"><svg><use href="#i-gmail"/></svg></span>Email</a>
-            <a class="soc" href="https://www.linkedin.com/in/anterdeep-singh-021740393/" target="_blank" rel="noopener"><span class="lg"><svg><use href="#i-linkedin"/></svg></span>LinkedIn</a>
-          </div>
-          <button class="copy" type="button" id="copyEmail" aria-label="Copy email address">
-            <code>anterdeep3838@gmail.com</code>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-          </button>
+          <p>Hiring a product designer, building something new, or looking to discuss a design challenge? </p>
         </div>
       </div>
     </div>
@@ -576,10 +564,6 @@ html.lite .hero-bg i,html.lite .glow i{animation:none!important}
 <footer>
   <div class="wrap foot">
     <span>© 2026. All rights reserved.</span>
-    <nav aria-label="Contact links">
-      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anterdeep3838@gmail.com" target="_blank" rel="noopener"><svg><use href="#i-gmail"/></svg>Email</a>
-      <a href="https://www.linkedin.com/in/anterdeep-singh-021740393/" target="_blank" rel="noopener"><svg><use href="#i-linkedin"/></svg>LinkedIn</a>
-    </nav>
   </div>
 </footer>
 
@@ -593,8 +577,7 @@ html.lite .hero-bg i,html.lite .glow i{animation:none!important}
     <div class="case-cover" id="caseCover"></div>
     <span class="soon"><span class="bar" aria-hidden="true"></span>Case study coming soon</span>
     <h1 id="caseTitle">Belong</h1>
-    <p>I'm writing up the full story: the problem, research, flows and final interface. Want a walkthrough before it's live? Send me a note and I'll take you through it.</p>
-    <a class="btn btn-dark" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anterdeep3838@gmail.com" target="_blank" rel="noopener" id="caseMail">Ask for a walkthrough <span class="arr">↗</span></a>
+    <p>I'm writing up the full story: the problem, research, flows and final interface.</p>
   </div>
 </div>
 
@@ -1042,11 +1025,6 @@ const io = new IntersectionObserver(entries => {
 /* toast + copy */
 const toast = $('#toast'); let tt;
 const say = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); };
-$('#copyEmail').addEventListener('click', async () => {
-  const txt = 'anterdeep3838@gmail.com';
-  try { await navigator.clipboard.writeText(txt); say('Email copied'); }
-  catch { const r = document.createRange(); r.selectNodeContents($('#copyEmail code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say('Email selected, press Ctrl+C to copy'); }
-});
 
 /* case overlay */
 const NAMES = {belong:'Belong', kwick:'KwicK', resolveai:'ResolveAI', outpace:'Outpace', worth:'Worth'};
@@ -1057,7 +1035,6 @@ function show(id){
   cover.innerHTML = '';
   if (src){ const c = src.cloneNode(true); c.removeAttribute('href'); c.removeAttribute('data-id'); c.removeAttribute('aria-label'); c.setAttribute('aria-hidden','true'); c.tabIndex = -1; c.style.cssText=''; cover.appendChild(c); }
   $('#caseTitle').textContent = NAMES[id] + ' case study is on its way.';
-  $('#caseMail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=anterdeep3838@gmail.com&su=${encodeURIComponent(NAMES[id] + ' walkthrough')}`;
   caseEl.hidden = false; caseEl.classList.remove('open'); void caseEl.offsetWidth; caseEl.classList.add('open');
   document.body.classList.add('locked'); caseEl.scrollTop = 0;
   caseEl.focus({preventScroll:true});
