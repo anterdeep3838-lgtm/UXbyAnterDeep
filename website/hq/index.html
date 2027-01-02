@@ -79,6 +79,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;padding-right:0
 .setup code{background:#EEF0F5;border-radius:6px;padding:1px 6px;font-size:13px}
 .hide{display:none!important}
 .foot{margin-top:26px;color:var(--ink-3);font-size:12.5px;text-align:center}
+#body{transition:opacity .15s}#body.busy{opacity:.25;pointer-events:none}
 </style>
 </head>
 <body>
@@ -274,13 +275,18 @@ function actionName(n) {
   return n;
 }
 
+let reqNo = 0, shown = null;
 async function load() {
-  const r = await api(`/api/hq-data?days=${days}&tz=${TZ}`);
+  const mine = ++reqNo, want = days, body = $('#body');
+  if (shown !== want) { body.classList.add('busy'); $('#sub').textContent = 'Loading…'; } /* never leave another range's numbers looking current */
+  let r; try { r = await api(`/api/hq-data?days=${want}&tz=${TZ}`); } catch (e) { r = { ok: false, status: 0 }; }
+  if (mine !== reqNo) return; /* a newer range was picked meanwhile */
+  body.classList.remove('busy'); shown = r.ok ? want : null;
   if (r.status === 401) return init();
   if (!r.ok) { $('#body').innerHTML = '<div class="card"><b>Could not load stats.</b><div class="empty">Check that the Upstash database is connected to this project, then refresh.</div></div>'; return; }
   render(r.j);
 }
-function start() { try { if (localStorage.getItem('ubad_count') !== '1') localStorage.setItem('ubad_me', '1'); } catch (e) {} skeleton(); load(); clearInterval(timer); timer = setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000); }
+function start() { try { if (localStorage.getItem('ubad_count') !== '1') localStorage.setItem('ubad_me', '1'); } catch (e) {} shown = null; skeleton(); load(); clearInterval(timer); timer = setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000); }
 async function init() {
   const r = await api('/api/hq-login');
   if (r.j && r.j.authed) return start();

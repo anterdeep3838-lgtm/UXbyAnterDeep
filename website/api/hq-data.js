@@ -2,6 +2,7 @@
 const { redis, hasRedis, isAuthed } = require('./_lib');
 
 const DAY = 864e5;
+const FIRST = Date.UTC(2026, 9, 30); /* tracking went live on 31 Oct 2026; nothing exists before this */
 const PROJECTS = { belong: 'Belong', kwick: 'KwicK', resolveai: 'ResolveAI', outpace: 'Outpace', worth: 'Worth' };
 
 function classify(x) {
@@ -191,7 +192,7 @@ module.exports = async (req, res) => {
   try {
     const q = req.query || {};
     const all = parseInt(q.days, 10) === 0;
-    let days = all ? 400 : ([1, 7, 30, 90].includes(parseInt(q.days, 10)) ? parseInt(q.days, 10) : 7);
+    let days = all ? Math.min(400, Math.ceil((Date.now() - FIRST) / DAY) + 1) : ([1, 7, 30, 90].includes(parseInt(q.days, 10)) ? parseInt(q.days, 10) : 7);
     const tz = Math.max(-840, Math.min(840, parseInt(q.tz, 10) || 0));
     const now = Date.now();
     const localMid = Math.floor((now + tz * 60000) / DAY) * DAY - tz * 60000; /* start of the visitor's local day */
