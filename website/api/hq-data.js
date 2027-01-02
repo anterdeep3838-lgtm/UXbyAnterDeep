@@ -190,12 +190,13 @@ module.exports = async (req, res) => {
   if (!hasRedis()) return res.status(503).json({ error: 'no-storage' });
   try {
     const q = req.query || {};
-    const days = [1, 7, 30, 90].includes(parseInt(q.days, 10)) ? parseInt(q.days, 10) : 7;
+    const all = parseInt(q.days, 10) === 0;
+    let days = all ? 400 : ([1, 7, 30, 90].includes(parseInt(q.days, 10)) ? parseInt(q.days, 10) : 7);
     const tz = Math.max(-840, Math.min(840, parseInt(q.tz, 10) || 0));
     const now = Date.now();
     const localMid = Math.floor((now + tz * 60000) / DAY) * DAY - tz * 60000; /* start of the visitor's local day */
-    const from = localMid - (days - 1) * DAY, to = now + 1;
-    const wantPrev = days <= 30;
+    let from = localMid - (days - 1) * DAY; const to = now + 1;
+    const wantPrev = !all && days <= 30;
     const prevFrom = from - days * DAY;
     const start = wantPrev ? prevFrom : from;
 
@@ -206,8 +207,13 @@ module.exports = async (req, res) => {
     const events = [];
     for (const l of lists) for (const raw of l || []) { try { events.push(JSON.parse(raw)); } catch (e) {} }
 
+    if (all) { /* start at the first recorded visit instead of 400 days ago */
+      let first = now; for (const e of events) if (e.t < first) first = e.t;
+      from = Math.floor((first + tz * 60000) / DAY) * DAY - tz * 60000;
+      days = Math.max(1, Math.round((localMid - from) / DAY) + 1);
+    }
     const cur = aggregate(events, from, to, tz, true);
-    const out = { days, generated: now, from, ...cur };
+    const out = { days, all, generated: now, from, ...cur };
     if (wantPrev) out.prev = aggregate(events, prevFrom, from, tz, false).kpis;
 
     /* people on the site right now (last 5 minutes) */
